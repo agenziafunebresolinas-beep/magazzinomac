@@ -1,0 +1,41 @@
+{
+  "name": "magazzino-mac-pro",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"ts-node --project tsconfig.json electron/main.ts\"",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.json && esbuild electron/main.ts --platform=node --format=cjs --bundle --outfile=dist-electron/main.js && esbuild electron/preload.ts --platform=node --format=cjs --bundle --outfile=dist-electron/preload.js",
+    "build": "npm run build:renderer && npm run build:electron && electron-builder --mac --universal",
+    "start": "electron .",
+    "test:sign": "ts-node src/server/sign.test.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.0.0",
+    "concurrently": "^9.0.0",
+    "date-fns": "^3.6.0",
+    "electron-store": "^8.2.0",
+    "pdfkit": "^0.15.0",
+    "qrcode": "^1.5.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.0",
+    "uuid": "^9.0.1",
+    "xmlbuilder2": "^3.1.1",
+    "node-forge": "^1.3.1",
+    "execa": "^9.3.0",
+    "axios": "^1.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.21.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0",
+    "vite": "^5.2.0",
+    "tailwindcss": "^3.4.4"
+  }
+}
